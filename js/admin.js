@@ -233,7 +233,7 @@ async function carregarPedidosAdmin() {
             <td>
                 ${p.entregaPedido ? `
                 <select onchange="atualizarStatusPedido(${p.codPedido}, this.value, 'statusEntrega')">
-                    ${['EM_TRANSITO', 'SAIU_PARA_ENTREGA', 'ENTREGUE', 'EXTRAVIADO']
+                ${['AGUARDANDO_PAGAMENTO', 'AGUARDANDO_ENVIO', 'EM_TRANSITO', 'SAIU_PARA_ENTREGA', 'ENTREGUE', 'EXTRAVIADO']
                         .map((s) => `<option value="${s}" ${s === p.entregaPedido.statusEntrega ? 'selected' : ''}>${s}</option>`).join('')}
                 </select>` : '-'}
             </td>

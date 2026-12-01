@@ -8,6 +8,8 @@ const classesStatus = {
     ENVIADO: 'enviado',
     ENTREGUE: 'entregue',
     CANCELADO: 'cancelado',
+    AGUARDANDO_PAGAMENTO: 'pendente',
+    AGUARDANDO_ENVIO: 'pendente',
     EM_TRANSITO: 'transito',
     SAIU_PARA_ENTREGA: 'enviado',
     EXTRAVIADO: 'extraviado'
