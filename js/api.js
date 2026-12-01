@@ -4,7 +4,7 @@
 // ou no próprio backend (porta 3000). Nada para configurar.
 // Publicado na internet (Vercel...): coloque aqui o endereço PÚBLICO do backend, sem barra no final.
 //   Exemplo: const API_URL_PRODUCAO = 'https://lumie-backend.onrender.com'
-const API_URL_PRODUCAO = ''
+const API_URL_PRODUCAO = 'http://localhost:3000'
 
 function descobrirApiUrl() {
     const host = window.location.hostname
