@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMIÉ - Beauty &amp; Professionals</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=2">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
+</head>
+<body>
+    <div class="faixa-topo">✨ FRETE GRÁTIS para compras acima de R$199</div>
+    <nav class="navbar" id="navbar"></nav>
+
+    <section class="hero hero-home">
+        <div class="container">
+            <div class="hero-texto">
+                <span class="hero-eyebrow">✦ BELEZA, CUIDADO E CONEXÃO</span>
+                <h1>Sua beleza,<br><em>do seu jeito.</em></h1>
+                <p>Descubra produtos que combinam com você e encontre profissionais de beleza perto de onde você está.</p>
+                <div class="hero-botoes">
+                    <a href="#catalogo" class="btn btn-primario">Shop agora →</a>
+                    <a href="beauty-match.html" class="btn btn-secundario">Fazer Beauty Match ✨</a>
+                </div>
+            </div>
+            <div class="hero-imagem">
+                <div class="hero-disco"></div>
+                <img class="hero-modelo" src="img/modelo.webp" alt="Modelo LUMIÉ">
+                <div class="hero-marca"><img src="img/logo-lumie.webp" alt="Logo LUMIÉ"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="beneficios">
+            <div class="item-beneficio">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z"/><circle cx="7" cy="17" r="1.800"/><circle cx="17" cy="17" r="1.800"/></svg>
+                <div><strong>Frete grátis</strong><span>acima de R$199</span></div>
+            </div>
+            <div class="item-beneficio">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+                <div><strong>Produtos</strong><span>100% originais</span></div>
+            </div>
+            <div class="item-beneficio">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg>
+                <div><strong>Pagamento</strong><span>seguro</span></div>
+            </div>
+            <div class="item-beneficio">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500C7 17.200 3 13.700 3 9.600 3 7.200 4.800 5.500 7 5.500c1.900 0 3.800 1.100 5 3 1.200-1.900 3.100-3 5-3 2.200 0 4 1.700 4 4.100 0 4.100-4 7.600-9 10.900z"/></svg>
+                <div><strong>Atendimento</strong><span>especializado</span></div>
+            </div>
+        </div>
+
+        <div class="secao-titulo">
+            <h2>Compre por categoria</h2>
+            <a href="#catalogo" onclick="limparFiltros()">Ver todas →</a>
+        </div>
+        <div id="gridCategorias" class="grid-categorias"></div>
+
+        <section class="painel-selecionados" id="catalogo">
+            <div class="secao-titulo">
+                <div>
+                    <h2><span class="estrela-titulo">✦</span> Selecionados para você</h2>
+                    <p class="sub">Produtos que combinam com o seu perfil de beleza.</p>
+                </div>
+                <a href="#catalogo" onclick="limparFiltros()">Ver todos →</a>
+            </div>
+
+            <div class="filtros">
+                <input type="text" id="inputBusca" placeholder="Buscar produto pelo nome...">
+                <select id="selectCategoria">
+                    <option value="">Todas as categorias</option>
+                </select>
+            </div>
+
+            <div id="gridProdutos" class="grid-produtos">
+                <p class="vazio">Carregando produtos...</p>
+            </div>
+        </section>
+
+        <section class="banner-match">
+            <div class="banner-texto">
+                <span class="eyebrow">✦ DESCUBRA O QUE COMBINA COM VOCÊ</span>
+                <h3>Responda algumas perguntas e <em>descubra</em> produtos de maquiagem, skincare e cabelo selecionados para o seu perfil de beleza.</h3>
+                <a href="beauty-match.html" class="btn btn-claro">Fazer meu Beauty Match ✨</a>
+            </div>
+            <div class="banner-fotos">
+                <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=300&q=80" alt="">
+                <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=300&q=80" alt="">
+                <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=300&q=80" alt="">
+                <span class="script">Sua beleza, do seu jeito.</span>
+            </div>
+        </section>
+
+        <section class="secao-profissionais">
+            <div class="painel-profissionais">
+                <div class="texto-profissionais">
+                    <h2>Encontre seu profissional</h2>
+                    <p>Beleza também é encontrar quem entende do seu momento.</p>
+                    <a href="profissionais.html">Ver todos →</a>
+                </div>
+                <div id="gridProfissionaisHome" class="minis">
+                    <p class="vazio">Carregando profissionais...</p>
+                </div>
+            </div>
+            <div class="card-mapa">
+                <div class="mapa-fundo">
+                    <span class="pino p1">📍</span>
+                    <span class="pino p2">📍</span>
+                    <span class="pino p3">📍</span>
+                </div>
+                <div class="mapa-texto">
+                    <h3>Encontre beleza perto de você</h3>
+                    <p>Descubra profissionais próximos e agende com praticidade.</p>
+                    <a href="profissionais.html" class="btn btn-primario">Explorar profissionais</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="banner-bag">
+            <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&q=80" alt="Beauty Bag">
+            <div>
+                <h3>Sua Beauty Bag</h3>
+                <p>Monte sua seleção de produtos favoritos em um só lugar.</p>
+            </div>
+            <a href="favoritos.html" class="btn btn-primario">Montar minha Beauty Bag →</a>
+        </section>
+    </div>
+
+    <footer>
+        <div class="rodape-principal">
+            <div class="container">
+                <div>
+                    <a href="index.html" class="logo">LUMIÉ<small>BEAUTY &amp; PROFESSIONALS</small></a>
+                    <p>Conectamos você aos melhores produtos e profissionais de beleza para realçar o que há de mais único em você.</p>
+                    <div class="redes">
+                        <a href="#" aria-label="Instagram">IG</a>
+                        <a href="#" aria-label="TikTok">TT</a>
+                        <a href="#" aria-label="Pinterest">P</a>
+                        <a href="#" aria-label="YouTube">YT</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Institucional</h4>
+                    <ul>
+                        <li><a href="sobre.html">Sobre nós</a></li>
+                        <li><a href="#">Nossas lojas</a></li>
+                        <li><a href="#">Trabalhe conosco</a></li>
+                        <li><a href="#">Contato</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Ajuda</h4>
+                    <ul>
+                        <li><a href="#">Central de ajuda</a></li>
+                        <li><a href="#">Trocas e devoluções</a></li>
+                        <li><a href="#">Formas de pagamento</a></li>
+                        <li><a href="#">Privacidade</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Categorias</h4>
+                    <ul id="listaCategoriasRodape"></ul>
+                </div>
+                <div>
+                    <h4>Newsletter</h4>
+                    <p>Receba novidades, promoções e conteúdos exclusivos.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Obrigado por assinar!')">
+                        <input type="email" placeholder="Seu melhor e-mail" required>
+                        <button type="submit">→</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="rodape-fim">&copy; 2026 LUMIÉ Beauty &amp; Professionals. Todos os direitos reservados.</div>
+    </footer>
+
+    <script src="js/carrinho.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/favoritos.js"></script>
+    <script src="js/produtos.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>
