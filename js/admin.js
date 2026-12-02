@@ -233,7 +233,7 @@ async function carregarPedidosAdmin() {
             <td>
                 ${p.entregaPedido ? `
                 <select onchange="atualizarStatusPedido(${p.codPedido}, this.value, 'statusEntrega')">
-                ${['AGUARDANDO_PAGAMENTO', 'AGUARDANDO_ENVIO', 'EM_TRANSITO', 'SAIU_PARA_ENTREGA', 'ENTREGUE', 'EXTRAVIADO']
+                    ${['EM_TRANSITO', 'SAIU_PARA_ENTREGA', 'ENTREGUE', 'EXTRAVIADO']
                         .map((s) => `<option value="${s}" ${s === p.entregaPedido.statusEntrega ? 'selected' : ''}>${s}</option>`).join('')}
                 </select>` : '-'}
             </td>
@@ -496,9 +496,43 @@ async function atualizarStatusAgendamento(idAgendamento, status) {
 }
 
 // ---------- RELATÓRIOS (Chart.js) ----------
+// Aviso fixo dentro da aba (some quando os gráficos carregam)
+function avisoRelatorios(texto) {
+    let aviso = document.getElementById('avisoRelatorios')
+
+    if (!aviso) {
+        aviso = document.createElement('p')
+        aviso.id = 'avisoRelatorios'
+        aviso.className = 'vazio'
+        document.getElementById('abaRelatorios').prepend(aviso)
+    }
+
+    aviso.textContent = texto
+    aviso.style.display = texto ? 'block' : 'none'
+}
+
 async function carregarRelatorios() {
-    const vendas = await apiFetch('/relatorios/vendas')
-    const estoque = await apiFetch('/relatorios/estoque')
+    avisoRelatorios('')
+
+    // A biblioteca de gráficos vem da internet (CDN)
+    if (typeof Chart === 'undefined') {
+        avisoRelatorios('Não foi possível carregar a biblioteca de gráficos. Verifique a sua conexão com a internet e recarregue a página.')
+        return
+    }
+
+    let vendas, estoque
+
+    try {
+        vendas = await apiFetch('/relatorios/vendas')
+        estoque = await apiFetch('/relatorios/estoque')
+    } catch (err) {
+        avisoRelatorios(`Não foi possível carregar os relatórios (${err.message}). Confira se o backend está rodando e se você abriu o site pelo endereço local (127.0.0.1:5500).`)
+        return
+    }
+
+    if (vendas.length === 0) {
+        avisoRelatorios('Ainda não há vendas registradas, por isso o gráfico de vendas está vazio.')
+    }
 
     if (graficoVendas) graficoVendas.destroy()
     if (graficoEstoque) graficoEstoque.destroy()
