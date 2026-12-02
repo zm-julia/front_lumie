@@ -1,5 +1,3 @@
-
-
 :root {
     --vinho: #6d1b34;
     --vinho-escuro: #4a1224;
@@ -1591,3 +1589,11 @@ footer .rodape-principal { padding: 44px 16px 24px; }
     .sobre-cta h2 { font-size: 1.5rem; }
     .sobre-cta-botoes, .sobre-cta-botoes .btn { width: 100%; text-align: center; }
 }
+
+
+/* ---------- Dica de frete grátis (carrinho) ---------- */
+.frete-dica { font-size: 0.84rem; color: var(--texto-claro); margin: 2px 0 12px; text-align: right; }
+.frete-dica strong { color: var(--vinho); }
+.frete-dica .frete-ganhou { color: #2f7d4f; font-weight: 600; }
+.frete-barra { height: 7px; background: rgba(109, 27, 52, 0.12); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+.frete-barra i { display: block; height: 100%; background: linear-gradient(90deg, var(--vinho), #c24a6c); border-radius: 999px; transition: width 0.4s ease; }

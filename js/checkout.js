@@ -1,3 +1,31 @@
+// ---------- FRETE ----------
+// Mesma regra do backend (pedidoController.js): frete de R$ 10,00, grátis em compras acima de R$ 199,00
+const VALOR_FRETE = 10.0
+const FRETE_GRATIS_ACIMA_DE = 199.0
+
+function calcularFrete(subtotal) {
+    // compara em centavos para evitar erro de arredondamento
+    return Math.round(subtotal * 100) > FRETE_GRATIS_ACIMA_DE * 100 ? 0 : VALOR_FRETE
+}
+
+// Mensagem + barrinha de progresso: quanto falta para ganhar o frete grátis
+function mostrarDicaFrete(subtotal) {
+    const area = document.getElementById('freteDica')
+    if (!area) return
+
+    if (calcularFrete(subtotal) === 0) {
+        area.innerHTML = `<span class="frete-ganhou">🎉 Você ganhou frete grátis!</span>`
+        return
+    }
+
+    const falta = FRETE_GRATIS_ACIMA_DE - subtotal
+    const porcentagem = Math.min((subtotal / FRETE_GRATIS_ACIMA_DE) * 100, 100)
+    area.innerHTML = `
+        <span>Faltam <strong>R$ ${(falta + 0.01).toFixed(2)}</strong> para ganhar frete grátis</span>
+        <div class="frete-barra"><i style="width:${porcentagem}%"></i></div>
+    `
+}
+
 function renderizarCarrinho() {
     const carrinho = obterCarrinho()
     const div = document.getElementById('listaCarrinho')
@@ -27,10 +55,11 @@ function renderizarCarrinho() {
     `).join('')
 
     const subtotal = calcularSubtotalCarrinho()
-    const frete = 10.0
+    const frete = calcularFrete(subtotal)
     document.getElementById('subtotalTexto').textContent = `R$ ${subtotal.toFixed(2)}`
-    document.getElementById('freteTexto').textContent = `R$ ${frete.toFixed(2)}`
+    document.getElementById('freteTexto').textContent = frete === 0 ? 'Grátis' : `R$ ${frete.toFixed(2)}`
     document.getElementById('totalTexto').textContent = `R$ ${(subtotal + frete).toFixed(2)}`
+    mostrarDicaFrete(subtotal)
     resumo.style.display = 'block'
 }
 
